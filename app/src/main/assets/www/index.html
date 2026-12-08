@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#100d27" />
+  <meta name="description" content="Retro Timer, cronómetro de speedcubing con estética pixel art." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>RETRO TIMER</title>
+</head>
+<body>
+  <div class="scene-glow"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-cube">▦</span><span>RETRO TIMER</span></div>
+    <div class="puzzle-switch">
+      <button id="prevPuzzle" aria-label="Puzzle anterior">‹</button>
+      <strong id="puzzleName">3×3</strong>
+      <button id="nextPuzzle" aria-label="Puzzle siguiente">›</button>
+    </div>
+    <button class="icon-button" id="settingsBtn" aria-label="Configuración">⚙</button>
+  </header>
+
+  <main class="layout">
+    <aside class="panel stats-panel">
+      <div class="panel-heading"><span>▥</span> STATS</div>
+      <div class="stat-row"><span>SOLVES</span><b id="solveCount">0</b></div>
+      <div class="stat-row"><span>BEST</span><b id="bestTime">—</b></div>
+      <div class="stat-row"><span>AVG</span><b id="avgTime">—</b></div>
+      <div class="stat-row"><span>AO5</span><b id="ao5">—</b></div>
+      <div class="stat-row"><span>AO12</span><b id="ao12">—</b></div>
+    </aside>
+
+    <section class="center-stage">
+      <div class="timer-wrap">
+        <div id="timer" class="timer">0:00.00</div>
+        <div id="timerHint" class="timer-hint">MANTENÉ PARA PREPARAR</div>
+      </div>
+      <div class="scramble-box">
+        <div class="scramble-label">SCRAMBLE <button id="copyScramble" title="Copiar scramble">▣</button></div>
+        <div id="scramble" class="scramble">R U R' U' F2 D L2 U2 B' R2</div>
+        <button id="newScramble" class="small-button">↻ NUEVO SCRAMBLE</button>
+      </div>
+      <div id="cube-art" class="cube-art" aria-hidden="true"><div class="cube-top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube-front"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube-side"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+
+    <aside class="panel solves-panel">
+      <div class="panel-heading"><span>◉</span> SOLVES <button id="clearSession" class="clear-button" title="Borrar sesión">×</button></div>
+      <div id="solveList" class="solve-list"><div class="empty">Todavía no hay tiempos.<br>¡A romper ese PB!</div></div>
+    </aside>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="status"><span class="status-dot"></span><span id="statusText">READY</span></div>
+    <div class="keyboard-hint">ESPACIO / MANTENER PANTALLA · SOLTAR PARA PARAR</div>
+    <button id="historyBtn" class="small-button">HISTORIAL</button>
+  </footer>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card"><button class="modal-close" data-close="settingsModal">×</button><h2 id="settingsTitle">CONFIGURACIÓN</h2>
+      <label class="setting-row"><span>Inspección WCA</span><input id="inspectionToggle" type="checkbox" checked></label>
+      <label class="setting-row"><span>Sonido al iniciar/finalizar</span><input id="soundToggle" type="checkbox"></label>
+      <label class="setting-row"><span>Mostrar cubo decorativo</span><input id="cubeToggle" type="checkbox" checked></label>
+      <p class="modal-note">Los tiempos se guardan automáticamente en este dispositivo.</p>
+    </div>
+  </div>
+  <div id="historyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal-card history-card"><button class="modal-close" data-close="historyModal">×</button><h2 id="historyTitle">HISTORIAL COMPLETO</h2><div id="fullHistory" class="full-history"></div></div>
+  </div>
+  <div id="solveModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="solveTitle">
+    <div class="modal-card"><button class="modal-close" data-close="solveModal">×</button><h2 id="solveTitle">TIEMPO REGISTRADO</h2><div id="newSolveTime" class="new-solve-time">0:00.00</div><div class="penalty-actions"><button id="plusTwo" class="small-button">+2</button><button id="dnf" class="small-button danger">DNF</button><button id="saveSolve" class="small-button primary">GUARDAR</button></div></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"name":"Retro Timer","short_name":"Retro Timer","description":"Cronómetro retro de speedcubing","start_url":"./index.html","display":"standalone","background_color":"#100d27","theme_color":"#100d27","orientation":"portrait","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
